@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Catalyst: The Awakening — Issue #5: Allies</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=IBM+Plex+Mono:wght@400;600&family=Comic+Neue:wght@400;700&display=swap');
+  :root{--ink:#0d0d0d;--paper:#f0e8d5;--accent:#ff3cac;--bg:#0d0d1a;--balloon-bg:#fffef8;--caption-bg:rgba(10,0,20,0.92);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#0a0a0a;color:var(--ink);font-family:'Comic Neue','Oswald',sans-serif;}
+  .comic-topbar{background:var(--bg);color:var(--accent);display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.5rem;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;border-bottom:3px solid var(--accent);}
+  .topbar-series{color:rgba(255,255,255,.6);}
+  .topbar-nav a{color:var(--accent);text-decoration:none;margin-left:1rem;opacity:.7;}
+  .comic-pages{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:4px;background:#0a0a0a;padding:4px;}
+  .comic-page{background:var(--paper);border:2px solid #222;overflow:hidden;}
+  .page-header{display:flex;justify-content:space-between;align-items:center;padding:.3rem .75rem;background:var(--bg);border-bottom:2px solid var(--accent);}
+  .page-num{font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:var(--accent);letter-spacing:.2em;}
+  .page-title-small{font-family:'Bangers',cursive;font-size:.85rem;color:rgba(255,255,255,.5);letter-spacing:.1em;}
+  .panel-grid{display:grid;gap:3px;padding:3px;}
+  .panel{background:#e8e0cc;border:3px solid var(--ink);position:relative;overflow:hidden;min-height:160px;}
+  .balloons{position:absolute;inset:0;pointer-events:none;}
+  .balloon{position:absolute;background:var(--balloon-bg);border:2.5px solid var(--ink);border-radius:18px;padding:.5rem .75rem;max-width:55%;font-family:'Comic Neue',cursive;font-size:.72rem;font-weight:700;line-height:1.35;color:var(--ink);}
+  .balloon::after{content:'';position:absolute;border:12px solid transparent;bottom:-22px;left:20px;border-top-color:var(--ink);}
+  .balloon::before{content:'';position:absolute;border:10px solid transparent;bottom:-18px;left:21px;border-top-color:var(--balloon-bg);z-index:1;}
+  .balloon.right::after{left:auto;right:20px;}
+  .balloon.right::before{left:auto;right:21px;}
+  .balloon.caption{background:var(--caption-bg);border-color:var(--accent);border-radius:4px;color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:.65rem;font-weight:400;letter-spacing:.02em;}
+  .balloon.caption::after,.balloon.caption::before{display:none;}
+  .balloon.mira{background:#fff8e0;border-color:#cc6600;}
+  .balloon.mira::after{border-top-color:#cc6600;}
+  .balloon.kael{background:#e0f0ff;border-color:#0044bb;}
+  .balloon.kael::after{border-top-color:#0044bb;}
+  .sfx{position:absolute;font-family:'Bangers',cursive;letter-spacing:.04em;pointer-events:none;z-index:10;}
+  .page-footer-nav{background:var(--bg);border-top:2px solid var(--accent);display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;}
+  .nav-btn{font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.15em;color:var(--accent);text-decoration:none;text-transform:uppercase;opacity:.7;}
+  .nav-issue-label{font-family:'Bangers',cursive;font-size:.9rem;color:rgba(255,255,255,.5);letter-spacing:.1em;}
+</style>
+</head>
+<body>
+
+<div class="comic-topbar">
+  <span class="topbar-series">Catalyst: The Awakening</span>
+  <span>Arc 2 — Issue #5: Allies</span>
+  <nav class="topbar-nav">
+    <a href="issue-04.html">← #4</a>
+    <a href="../index.html">Series</a>
+    <a href="issue-06.html">Next →</a>
+  </nav>
+</div>
+
+<div class="comic-pages">
+
+  <!-- COVER -->
+  <div class="comic-page">
+    <div style="background:linear-gradient(160deg,#0d0d1a 0%,#1a0820 60%,#000 100%);aspect-ratio:2/3;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(255,60,172,0.15) 0%,transparent 50%),radial-gradient(ellipse at 70% 50%,rgba(0,207,255,0.15) 0%,transparent 50%)"></div>
+      <!-- Three characters: Nova, Soren, Mira -->
+      <div style="display:flex;gap:20px;align-items:flex-end;position:relative;z-index:2;margin-bottom:180px">
+        <!-- Soren (tall, dark coat) -->
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div style="width:28px;height:32px;background:#7a5840;border-radius:50%;border:3px solid #0d0d0d"></div>
+          <div style="width:36px;height:110px;background:#111;border:3px solid #0d0d0d;border-radius:3px 3px 8px 8px"></div>
+        </div>
+        <!-- Nova (center, energy aura) -->
+        <div style="display:flex;flex-direction:column;align-items:center;position:relative">
+          <div style="width:34px;height:40px;background:#c8956a;border-radius:50%;border:3px solid #0d0d0d;position:relative">
+            <div style="position:absolute;top:-10px;left:-5px;right:-5px;height:20px;background:#1a1a1a;border-radius:50% 50% 0 0"></div>
+          </div>
+          <div style="width:44px;height:85px;background:#2a3a6a;border:3px solid #0d0d0d;border-radius:4px;margin-top:-3px"></div>
+          <div style="position:absolute;inset:-15px;border-radius:50%;border:2px solid rgba(0,207,255,.4)"></div>
+        </div>
+        <!-- Mira (compact, natural hair) -->
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div style="width:26px;height:30px;background:#8a6040;border-radius:50%;border:3px solid #0d0d0d;position:relative">
+            <!-- Natural hair -->
+            <div style="position:absolute;top:-12px;left:-6px;right:-6px;height:24px;background:#1a1a1a;border-radius:50%"></div>
+          </div>
+          <div style="width:32px;height:90px;background:#3a2a1a;border:3px solid #0d0d0d;border-radius:4px;margin-top:-3px"></div>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,10,.95) 60%);padding:3rem 1.5rem 1.5rem;text-align:center">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-bottom:.5rem">Arc Two · Issue #5</div>
+        <div style="font-family:'Bangers',cursive;font-size:2.5rem;color:#fff;letter-spacing:.06em;text-shadow:0 0 20px rgba(255,60,172,.6);line-height:1">Catalyst: The Awakening</div>
+        <div style="font-family:'Bangers',cursive;font-size:5rem;color:var(--accent);letter-spacing:.04em;text-shadow:0 0 30px rgba(255,60,172,.8);line-height:1;margin-top:.1rem">Allies</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: Mira's base + reunion -->
+  <div class="comic-page">
+    <div class="page-header"><span class="page-num">Page 2</span><span class="page-title-small">Catalyst #5 — Allies</span></div>
+    <div class="panel-grid" style="grid-template-columns:repeat(3,1fr)">
+
+      <!-- Print shop exterior -->
+      <div class="panel" style="grid-column:1/4;min-height:180px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#e8dfc8 0%,#d8cfc0 100%)"></div>
+        <!-- Building facade: "Old Town Press" -->
+        <div style="position:absolute;bottom:0;left:10%;right:10%;height:75%;background:#8a7860;border:3px solid #6a5840">
+          <!-- Windows -->
+          <div style="position:absolute;top:15%;left:10%;width:25%;height:30%;background:#ccc;border:2px solid #888;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:8px;color:#333">CLOSED</div>
+          <div style="position:absolute;top:15%;right:10%;width:25%;height:30%;background:#ccc;border:2px solid #888"></div>
+          <!-- Sign -->
+          <div style="position:absolute;top:5%;left:50%;transform:translateX(-50%);background:#4a3820;padding:4px 12px;font-family:'Bangers',cursive;font-size:1rem;color:#cc8800;letter-spacing:.05em;white-space:nowrap">OLD TOWN PRESS</div>
+          <!-- Rolled-up shutter at bottom -->
+          <div style="position:absolute;bottom:0;left:5%;right:5%;height:20%;background:repeating-linear-gradient(180deg,#666 0,#666 4px,#555 4px,#555 8px)"></div>
+        </div>
+        <div class="balloons">
+          <div class="balloon caption" style="top:8px;left:8px;max-width:60%">Pioneer Square, Seattle. A print shop that hadn't printed anything in two years.</div>
+        </div>
+      </div>
+
+      <!-- Mira and Nova hug reunion -->
+      <div class="panel" style="grid-column:1/3;min-height:200px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#2a1a0a 0%,#1a1008 100%)"></div>
+        <!-- Workshop: tools, electronics everywhere -->
+        <div style="position:absolute;top:5%;right:5%;width:40%;height:30%;display:flex;flex-wrap:wrap;gap:3px;padding:3px;background:#1a1208;border:1px solid #3a2a10">
+          <div style="width:20px;height:10px;background:#444;border-radius:1px"></div>
+          <div style="width:15px;height:15px;background:#226;border-radius:2px"></div>
+          <div style="width:25px;height:8px;background:#333;border-radius:1px"></div>
+        </div>
+        <!-- Mira and Nova embracing -->
+        <div style="position:absolute;bottom:10%;left:35%;display:flex;gap:-5px">
+          <div style="display:flex;flex-direction:column;align-items:center;margin-right:-10px">
+            <div style="width:26px;height:30px;background:#8a6040;border-radius:50%;border:3px solid var(--ink);position:relative">
+              <div style="position:absolute;top:-12px;left:-6px;right:-6px;height:24px;background:#1a1a1a;border-radius:50%"></div>
+            </div>
+            <div style="width:32px;height:55px;background:#3a2a1a;border:3px solid var(--ink);border-radius:4px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div style="width:24px;height:28px;background:#c8956a;border-radius:50%;border:3px solid var(--ink);position:relative">
+              <div style="position:absolute;top:-8px;left:-4px;right:-4px;height:18px;background:#1a1a1a;border-radius:50% 50% 0 0"></div>
+            </div>
+            <div style="width:30px;height:50px;background:#2a3a6a;border:3px solid var(--ink);border-radius:4px"></div>
+          </div>
+        </div>
+        <div class="balloons">
+          <div class="balloon mira" style="top:8px;left:8px;max-width:60%;border-radius:18px">NOVA. Oh thank god. I have been WORRIED SICK about you for three weeks!</div>
+          <div class="balloon" style="top:8px;right:8px;max-width:45%">You knew? About all of this?</div>
+          <div class="balloon mira right" style="bottom:10%;right:5%;max-width:50%">My grandmother was a Keeper's apprentice. I've been waiting for this day my whole life. Also there's tea. Sit down.</div>
+        </div>
+      </div>
+
+      <!-- Kael panel: terrified boy -->
+      <div class="panel" style="min-height:200px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a0a14 0%,#050508 100%)"></div>
+        <!-- Kael: lanky teenager in a cell-like room -->
+        <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 20px,rgba(255,0,0,.05) 20px,rgba(255,0,0,.05) 21px)"></div>
+        <!-- Bars visual suggestion -->
+        <div style="position:absolute;top:0;bottom:0;left:10%;width:3px;background:rgba(100,100,120,.4)"></div>
+        <div style="position:absolute;top:0;bottom:0;left:25%;width:3px;background:rgba(100,100,120,.4)"></div>
+        <div style="position:absolute;top:0;bottom:0;right:25%;width:3px;background:rgba(100,100,120,.4)"></div>
+        <div style="position:absolute;top:0;bottom:0;right:10%;width:3px;background:rgba(100,100,120,.4)"></div>
+        <!-- Kael figure: hunched, afraid -->
+        <div style="position:absolute;bottom:15%;left:50%;transform:translateX(-50%)">
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div style="width:20px;height:24px;background:#b87850;border-radius:50%;border:2px solid var(--ink)"></div>
+            <div style="width:22px;height:55px;background:#334;border:2px solid var(--ink);border-radius:3px"></div>
+          </div>
+        </div>
+        <div class="balloons">
+          <div class="balloon caption" style="top:8px;left:8px;max-width:90%;font-size:.6rem">Meanwhile: Nexus Containment Facility D. Seattle suburb. Subject K-19. Age: 19. Status: DETAINED.</div>
+          <div class="balloon kael" style="bottom:8px;left:8px;max-width:80%">I keep seeing things that haven't happened yet. Please. I just want to go home.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: The rescue of Kael -->
+  <div class="comic-page">
+    <div class="page-header"><span class="page-num">Page 3</span><span class="page-title-small">Catalyst #5 — Allies</span></div>
+    <div class="panel-grid" style="grid-template-columns:1fr 1fr;grid-template-rows:auto auto">
+
+      <!-- Nova smashing through wall -->
+      <div class="panel" style="grid-column:1/3;min-height:220px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a0a14 0%,#050510 100%)"></div>
+        <!-- Wall with hole blown through it -->
+        <div style="position:absolute;top:0;bottom:0;left:0;right:0">
+          <!-- Wall left -->
+          <div style="position:absolute;top:0;bottom:0;left:0;width:35%;background:#1a1a2a;border-right:3px solid var(--ink)"></div>
+          <!-- Wall right -->
+          <div style="position:absolute;top:0;bottom:0;right:0;width:35%;background:#1a1a2a;border-left:3px solid var(--ink)"></div>
+          <!-- Nova coming through the gap -->
+          <div style="position:absolute;top:20%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center">
+            <div style="width:26px;height:30px;background:#c8956a;border-radius:50%;border:3px solid var(--ink)"></div>
+            <div style="width:34px;height:60px;background:#2a3a6a;border:3px solid var(--ink);border-radius:4px"></div>
+            <!-- Energy aura -->
+            <div style="position:absolute;inset:-15px;border-radius:50%;border:2px solid rgba(0,207,255,.7);filter:drop-shadow(0 0 6px rgba(0,207,255,.5))"></div>
+          </div>
+          <!-- Rubble -->
+          <div style="position:absolute;bottom:0;left:30%;right:30%;height:15%;background:#333;border-radius:4px 4px 0 0;clip-path:polygon(0 100%,5% 30%,15% 60%,25% 20%,40% 50%,55% 10%,70% 45%,80% 15%,90% 40%,100% 100%)"></div>
+        </div>
+        <div class="sfx" style="font-size:2.5rem;top:5%;left:5%;color:#00cfff;text-shadow:2px 2px 0 rgba(0,0,30,.8)">KRAKOOM!</div>
+        <div class="balloons">
+          <div class="balloon caption" style="bottom:18%;left:8px;max-width:45%">She said she'd be in and out in ten minutes. It took eight.</div>
+          <div class="balloon" style="top:8px;right:8px;max-width:42%">NEXUS TEAM — MOVE NOW!</div>
+        </div>
+      </div>
+
+      <!-- Kael's face: wonder replaces fear -->
+      <div class="panel" style="min-height:180px">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#001233 0%,#000 70%)"></div>
+        <!-- Kael face close up: eyes wide with awe -->
+        <div style="position:absolute;top:15%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center">
+          <div style="width:50px;height:60px;background:#b87850;border-radius:50%;border:3px solid var(--ink);position:relative">
+            <div style="position:absolute;top:-8px;left:-5px;right:-5px;height:20px;background:#1a1a1a;border-radius:50% 50% 0 0"></div>
+            <!-- Wide eyes, reflecting blue light -->
+            <div style="position:absolute;bottom:16px;left:7px;width:14px;height:12px;background:#222;border-radius:50%;box-shadow:0 0 6px rgba(0,207,255,.8)">
+              <div style="position:absolute;top:1px;left:1px;width:4px;height:4px;background:rgba(0,207,255,.9);border-radius:50%"></div>
+            </div>
+            <div style="position:absolute;bottom:16px;right:7px;width:14px;height:12px;background:#222;border-radius:50%;box-shadow:0 0 6px rgba(0,207,255,.8)">
+              <div style="position:absolute;top:1px;left:1px;width:4px;height:4px;background:rgba(0,207,255,.9);border-radius:50%"></div>
+            </div>
+            <!-- Open mouth (awe) -->
+            <div style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:20px;height:10px;background:#111;border-radius:50%"></div>
+          </div>
+        </div>
+        <div class="balloons">
+          <div class="balloon kael" style="bottom:8px;left:8px;max-width:85%">...I saw you coming. Three hours ago. I saw exactly this.</div>
+        </div>
+      </div>
+
+      <!-- The ones who didn't make it -->
+      <div class="panel" style="min-height:180px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a0a14 0%,#000 100%)"></div>
+        <!-- Silhouettes of 3 other CE-sensitives, collapsed -->
+        <div style="position:absolute;bottom:20%;left:10%;right:10%;display:flex;justify-content:space-around">
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.3;filter:blur(1px)">
+            <div style="width:14px;height:16px;background:#444;border-radius:50%"></div>
+            <div style="width:18px;height:30px;background:#333;border-radius:2px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.3;filter:blur(1px)">
+            <div style="width:14px;height:16px;background:#444;border-radius:50%"></div>
+            <div style="width:18px;height:30px;background:#333;border-radius:2px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.3;filter:blur(1px)">
+            <div style="width:14px;height:16px;background:#444;border-radius:50%"></div>
+            <div style="width:18px;height:30px;background:#333;border-radius:2px"></div>
+          </div>
+        </div>
+        <div class="balloons">
+          <div class="balloon caption" style="top:8px;left:8px;max-width:85%">The other three were already gone. Nexus had taken their CE sensitvity for "study."</div>
+          <div class="balloon caption" style="bottom:8px;right:8px;max-width:50%;border-color:rgba(255,60,172,.5);color:rgba(255,60,172,.9)">Nova didn't speak for the rest of the night.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="max-width:800px;margin:0 auto">
+  <div class="page-footer-nav">
+    <a class="nav-btn" href="issue-04.html">← Issue #4: The Hunted</a>
+    <span class="nav-issue-label">Issue #5 — Allies</span>
+    <a class="nav-btn" href="issue-06.html">Issue #6: The Awakened →</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Catalyst: The Awakening — Issue #9: The Price</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=IBM+Plex+Mono:wght@400;600&family=Comic+Neue:wght@400;700&display=swap');
+  :root{--ink:#0d0d0d;--paper:#f0e8d5;--accent:#ff8c00;--bg:#1a0800;--balloon-bg:#fffef8;--caption-bg:rgba(20,5,0,0.92);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#0a0a0a;color:var(--ink);font-family:'Comic Neue','Oswald',sans-serif;}
+  .comic-topbar{background:var(--bg);color:var(--accent);display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.5rem;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;border-bottom:3px solid var(--accent);}
+  .topbar-series{color:rgba(255,255,255,.6);}
+  .topbar-nav a{color:var(--accent);text-decoration:none;margin-left:1rem;opacity:.7;}
+  .comic-pages{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:4px;background:#0a0a0a;padding:4px;}
+  .comic-page{background:var(--paper);border:2px solid #222;overflow:hidden;}
+  .page-header{display:flex;justify-content:space-between;align-items:center;padding:.3rem .75rem;background:var(--bg);border-bottom:2px solid var(--accent);}
+  .page-num{font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:var(--accent);letter-spacing:.2em;}
+  .page-title-small{font-family:'Bangers',cursive;font-size:.85rem;color:rgba(255,255,255,.5);letter-spacing:.1em;}
+  .panel-grid{display:grid;gap:3px;padding:3px;}
+  .panel{background:#e8e0cc;border:3px solid var(--ink);position:relative;overflow:hidden;min-height:160px;}
+  .balloons{position:absolute;inset:0;pointer-events:none;}
+  .balloon{position:absolute;background:var(--balloon-bg);border:2.5px solid var(--ink);border-radius:18px;padding:.5rem .75rem;max-width:55%;font-family:'Comic Neue',cursive;font-size:.72rem;font-weight:700;line-height:1.35;color:var(--ink);}
+  .balloon::after{content:'';position:absolute;border:12px solid transparent;bottom:-22px;left:20px;border-top-color:var(--ink);}
+  .balloon::before{content:'';position:absolute;border:10px solid transparent;bottom:-18px;left:21px;border-top-color:var(--balloon-bg);z-index:1;}
+  .balloon.right::after{left:auto;right:20px;}
+  .balloon.right::before{left:auto;right:21px;}
+  .balloon.caption{background:var(--caption-bg);border-color:var(--accent);border-radius:4px;color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:.65rem;font-weight:400;letter-spacing:.02em;}
+  .balloon.caption::after,.balloon.caption::before{display:none;}
+  .balloon.thought{border-radius:30px;border-style:dashed;}
+  .balloon.thought::after{content:'';position:absolute;border-radius:50%;width:8px;height:8px;background:var(--ink);bottom:-12px;left:24px;}
+  .balloon.thought::before{display:none;}
+  @keyframes data-scroll{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+  @keyframes memory-fade{0%,100%{opacity:1}50%{opacity:.3}}
+  .page-footer-nav{background:var(--bg);border-top:2px solid var(--accent);display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;}
+  .nav-btn{font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.15em;color:var(--accent);text-decoration:none;text-transform:uppercase;opacity:.7;}
+  .nav-issue-label{font-family:'Bangers',cursive;font-size:.9rem;color:rgba(255,255,255,.5);letter-spacing:.1em;}
+</style>
+</head>
+<body>
+
+<div class="comic-topbar">
+  <span class="topbar-series">Catalyst: The Awakening</span>
+  <span>Arc 3 — Issue #9: The Price</span>
+  <nav class="topbar-nav">
+    <a href="issue-08.html">← #8</a>
+    <a href="../index.html">Series</a>
+    <a href="../arc4/issue-10.html">Next →</a>
+  </nav>
+</div>
+
+<div class="comic-pages">
+
+  <!-- COVER -->
+  <div class="comic-page">
+    <div style="background:linear-gradient(160deg,#1a0800 0%,#2a1000 60%,#0a0000 100%);aspect-ratio:2/3;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,80,0,0.2) 0%,transparent 60%)"></div>
+      <!-- Holographic Catalyst records — ghostly women -->
+      <div style="position:absolute;top:10%;left:50%;transform:translateX(-50%);width:280px;height:300px;position:absolute;top:10%;left:10%;right:10%;display:flex;justify-content:space-around;align-items:flex-end">
+        <div style="display:flex;flex-direction:column;align-items:center;opacity:.4;filter:blur(1px)">
+          <div style="width:14px;height:17px;background:rgba(255,140,0,.6);border-radius:50%"></div>
+          <div style="width:18px;height:50px;background:rgba(255,140,0,.4);border-radius:2px"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;opacity:.35;filter:blur(1.5px)">
+          <div style="width:14px;height:17px;background:rgba(255,140,0,.5);border-radius:50%"></div>
+          <div style="width:18px;height:45px;background:rgba(255,140,0,.35);border-radius:2px"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;opacity:.45;filter:blur(1px)">
+          <div style="width:14px;height:17px;background:rgba(255,140,0,.7);border-radius:50%"></div>
+          <div style="width:18px;height:55px;background:rgba(255,140,0,.5);border-radius:2px"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;opacity:.3;filter:blur(2px)">
+          <div style="width:14px;height:17px;background:rgba(255,140,0,.4);border-radius:50%"></div>
+          <div style="width:18px;height:40px;background:rgba(255,140,0,.3);border-radius:2px"></div>
+        </div>
+      </div>
+      <!-- Nova looking up at them -->
+      <div style="position:absolute;bottom:25%;left:50%;transform:translateX(-50%)">
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div style="width:22px;height:26px;background:#c8956a;border-radius:50%;border:2px solid #0d0d0d"></div>
+          <div style="width:28px;height:80px;background:#2a3a6a;border:2px solid #0d0d0d;border-radius:2px"></div>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(10,5,0,.95) 60%);padding:3rem 1.5rem 1.5rem;text-align:center">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-bottom:.5rem">Arc Three · Issue #9</div>
+        <div style="font-family:'Bangers',cursive;font-size:2.5rem;color:#fff;letter-spacing:.06em;text-shadow:0 0 20px rgba(255,140,0,.6);line-height:1">Catalyst: The Awakening</div>
+        <div style="font-family:'Bangers',cursive;font-size:3rem;color:var(--accent);letter-spacing:.04em;text-shadow:0 0 30px rgba(255,140,0,.8);line-height:1;margin-top:.1rem">The Price</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: Voss shows Nova the records -->
+  <div class="comic-page">
+    <div class="page-header"><span class="page-num">Page 2</span><span class="page-title-small">Catalyst #9 — The Price</span></div>
+    <div class="panel-grid" style="grid-template-rows:auto auto">
+
+      <!-- Nexus detention room — Nova brought to Voss -->
+      <div class="panel" style="min-height:220px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a0a1e 0%,#050510 100%)"></div>
+        <!-- table between them -->
+        <div style="position:absolute;bottom:20%;left:20%;right:20%;height:8px;background:#1a1a2a;border:1px solid #333"></div>
+        <!-- Voss seated left -->
+        <div style="position:absolute;bottom:28%;left:15%;display:flex;flex-direction:column;align-items:center">
+          <div style="width:20px;height:24px;background:#3a3a4a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:28px;height:60px;background:#1a1a2a;border:2px solid var(--ink)"></div>
+        </div>
+        <!-- Nova standing right — hands bound with suppression cuffs -->
+        <div style="position:absolute;bottom:25%;right:15%;display:flex;flex-direction:column;align-items:center">
+          <div style="width:22px;height:26px;background:#c8956a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:28px;height:75px;background:#2a3a6a;border:2px solid var(--ink)"></div>
+          <!-- cuffs glow -->
+          <div style="position:absolute;top:55%;width:36px;height:10px;background:rgba(100,200,255,.5);border-radius:5px;filter:blur(2px)"></div>
+        </div>
+        <div class="balloons">
+          <div class="balloon" style="top:8px;left:8px;max-width:50%">You are not my enemy, Dr. Chen. You are a force of nature that doesn't understand what it is.</div>
+          <div class="balloon right" style="top:8px;right:8px;max-width:45%">Where is Soren?</div>
+          <div class="balloon" style="bottom:15%;left:8px;max-width:50%">Safe. As long as you listen. I want to show you something the old man never told you.</div>
+        </div>
+      </div>
+
+      <!-- The holographic archive — 11 Catalysts -->
+      <div class="panel" style="min-height:200px">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,100,0,.15) 0%,#050200 70%)"></div>
+        <!-- holographic display: 11 silhouettes fading -->
+        <div style="position:absolute;top:15%;left:50%;transform:translateX(-50%);width:90%;display:flex;justify-content:space-around;flex-wrap:wrap;gap:4px">
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.5">
+            <div style="width:10px;height:12px;background:rgba(255,140,0,.6);border-radius:50%"></div>
+            <div style="width:13px;height:38px;background:rgba(255,140,0,.4);border-radius:2px"></div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.4rem;color:rgba(255,140,0,.7);margin-top:2px">C-01</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.45">
+            <div style="width:10px;height:12px;background:rgba(255,140,0,.6);border-radius:50%"></div>
+            <div style="width:13px;height:35px;background:rgba(255,140,0,.4);border-radius:2px"></div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.4rem;color:rgba(255,140,0,.7);margin-top:2px">C-02</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.4">
+            <div style="width:10px;height:12px;background:rgba(255,140,0,.5);border-radius:50%"></div>
+            <div style="width:13px;height:40px;background:rgba(255,140,0,.35);border-radius:2px"></div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.4rem;color:rgba(255,140,0,.6);margin-top:2px">C-03</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.35">
+            <div style="width:10px;height:12px;background:rgba(255,140,0,.4);border-radius:50%"></div>
+            <div style="width:13px;height:33px;background:rgba(255,140,0,.3);border-radius:2px"></div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.4rem;color:rgba(255,140,0,.5);margin-top:2px">C-04</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.5">
+            <div style="width:10px;height:12px;background:rgba(255,140,0,.6);border-radius:50%"></div>
+            <div style="width:13px;height:37px;background:rgba(255,140,0,.4);border-radius:2px"></div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.4rem;color:rgba(255,140,0,.7);margin-top:2px">C-05</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.3">
+            <div style="width:10px;height:12px;background:rgba(255,140,0,.35);border-radius:50%"></div>
+            <div style="width:13px;height:30px;background:rgba(255,140,0,.25);border-radius:2px"></div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.4rem;color:rgba(255,140,0,.4);margin-top:2px">C-06</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.45">
+            <div style="width:10px;height:12px;background:rgba(255,140,0,.5);border-radius:50%"></div>
+            <div style="width:13px;height:36px;background:rgba(255,140,0,.35);border-radius:2px"></div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.4rem;color:rgba(255,140,0,.6);margin-top:2px">C-07</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.4">
+            <div style="width:10px;height:12px;background:rgba(255,140,0,.45);border-radius:50%"></div>
+            <div style="width:13px;height:34px;background:rgba(255,140,0,.3);border-radius:2px"></div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.4rem;color:rgba(255,140,0,.5);margin-top:2px">C-08</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.35">
+            <div style="width:10px;height:12px;background:rgba(255,140,0,.4);border-radius:50%"></div>
+            <div style="width:13px;height:32px;background:rgba(255,140,0,.28);border-radius:2px"></div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.4rem;color:rgba(255,140,0,.45);margin-top:2px">C-09</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.5">
+            <div style="width:10px;height:12px;background:rgba(255,140,0,.6);border-radius:50%"></div>
+            <div style="width:13px;height:38px;background:rgba(255,140,0,.4);border-radius:2px"></div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.4rem;color:rgba(255,140,0,.7);margin-top:2px">C-10</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.4">
+            <div style="width:10px;height:12px;background:rgba(255,140,0,.5);border-radius:50%"></div>
+            <div style="width:13px;height:35px;background:rgba(255,140,0,.35);border-radius:2px"></div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.4rem;color:rgba(255,140,0,.6);margin-top:2px">C-11</div>
+          </div>
+        </div>
+        <div class="balloons">
+          <div class="balloon caption" style="bottom:8px;left:8px;max-width:90%">Eleven Catalysts before you. Each one completed the recharge. Each one survived — and became someone else entirely.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PAGE 3: The truth — identity death -->
+  <div class="comic-page">
+    <div class="page-header"><span class="page-num">Page 3</span><span class="page-title-small">Catalyst #9 — The Price</span></div>
+    <div class="panel-grid" style="grid-template-columns:1fr 1fr;grid-template-rows:auto auto">
+
+      <!-- Voss's argument — showing data -->
+      <div class="panel" style="min-height:190px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a0a1e,#050510)"></div>
+        <div style="position:absolute;bottom:20%;left:15%">
+          <div style="width:20px;height:24px;background:#3a3a4a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:28px;height:65px;background:#1a1a2a;border:2px solid var(--ink)"></div>
+        </div>
+        <!-- data tablet -->
+        <div style="position:absolute;bottom:30%;right:15%;width:60px;height:80px;background:#0a1530;border:2px solid rgba(100,180,255,.5);border-radius:4px">
+          <!-- scrolling data lines -->
+          <div style="position:absolute;inset:4px;overflow:hidden">
+            <div style="animation:data-scroll 3s linear infinite">
+              <div style="height:4px;background:rgba(100,200,255,.6);border-radius:2px;margin-bottom:3px"></div>
+              <div style="height:4px;background:rgba(100,200,255,.4);border-radius:2px;margin-bottom:3px;width:70%"></div>
+              <div style="height:4px;background:rgba(100,200,255,.5);border-radius:2px;margin-bottom:3px;width:85%"></div>
+              <div style="height:4px;background:rgba(255,140,0,.6);border-radius:2px;margin-bottom:3px"></div>
+              <div style="height:4px;background:rgba(100,200,255,.4);border-radius:2px;margin-bottom:3px;width:60%"></div>
+              <div style="height:4px;background:rgba(100,200,255,.5);border-radius:2px;margin-bottom:3px"></div>
+              <div style="height:4px;background:rgba(255,140,0,.4);border-radius:2px;margin-bottom:3px;width:75%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="balloons">
+          <div class="balloon" style="top:8px;left:8px;max-width:80%">Catalyst-07 had a daughter. After the recharge, she held her daughter and felt nothing. Love requires continuity of self. You will have neither.</div>
+        </div>
+      </div>
+
+      <!-- Nova — absorbing this -->
+      <div class="panel" style="min-height:190px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0d0800,#050300)"></div>
+        <div style="position:absolute;bottom:15%;left:50%;transform:translateX(-50%)">
+          <div style="width:22px;height:26px;background:#c8956a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:28px;height:80px;background:#2a3a6a;border:2px solid var(--ink)"></div>
+        </div>
+        <div class="balloons">
+          <div class="balloon" style="top:8px;left:8px;max-width:70%">And Soren knew this. He's known for two hundred years. Every Catalyst — every one — chose this anyway?</div>
+          <div class="balloon caption" style="bottom:8px;right:8px;max-width:50%;font-style:italic">Yes.</div>
+        </div>
+      </div>
+
+      <!-- What Voss wants instead -->
+      <div class="panel" style="min-height:170px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a0a1e,#050510)"></div>
+        <div style="position:absolute;bottom:20%;left:15%">
+          <div style="width:20px;height:24px;background:#3a3a4a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:28px;height:65px;background:#1a1a2a;border:2px solid var(--ink)"></div>
+        </div>
+        <div class="balloons">
+          <div class="balloon" style="top:8px;left:8px;max-width:80%">I have another way. My engineers have spent fifteen years on a CE extraction process. We drain the nodes ourselves, slowly, safely. No Catalyst sacrifice. No one loses who they are. You and Soren walk away. Together.</div>
+        </div>
+      </div>
+
+      <!-- Nova's realization -->
+      <div class="panel" style="min-height:170px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0d0800,#050300)"></div>
+        <div style="position:absolute;bottom:15%;left:50%;transform:translateX(-50%)">
+          <div style="width:22px;height:26px;background:#c8956a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:28px;height:80px;background:#2a3a6a;border:2px solid var(--ink)"></div>
+        </div>
+        <div class="balloons">
+          <div class="balloon" style="top:8px;left:8px;max-width:65%">And in fifteen more years, when the last three nodes finally die? What replaces the stabilization network?</div>
+          <div class="balloon right" style="top:8px;right:8px;max-width:35%;background:rgba(255,240,240,.95)">...silence.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PAGE 4: Nova's silent decision / Kael's goodbye -->
+  <div class="comic-page">
+    <div class="page-header"><span class="page-num">Page 4</span><span class="page-title-small">Catalyst #9 — The Price</span></div>
+    <div class="panel-grid" style="grid-template-rows:auto auto auto">
+
+      <!-- Nova escapes / Soren freed — reunion -->
+      <div class="panel" style="min-height:170px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a0a1e,#050510)"></div>
+        <!-- Kael breaks in — burst through -->
+        <div style="position:absolute;bottom:15%;left:10%;display:flex;flex-direction:column;align-items:center">
+          <div style="width:18px;height:22px;background:#5a3a2a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:24px;height:70px;background:#2a2a3a;border:2px solid var(--ink);transform:skew(-5deg)"></div>
+        </div>
+        <div style="position:absolute;bottom:15%;left:35%;display:flex;flex-direction:column;align-items:center">
+          <div style="width:22px;height:26px;background:#c8956a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:28px;height:80px;background:#2a3a6a;border:2px solid var(--ink)"></div>
+        </div>
+        <div style="position:absolute;bottom:15%;left:60%;display:flex;flex-direction:column;align-items:center">
+          <div style="width:20px;height:24px;background:#7a5840;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:26px;height:75px;background:#111;border:2px solid var(--ink)"></div>
+        </div>
+        <div class="balloons">
+          <div class="balloon" style="top:8px;left:8px;max-width:45%">Found you. Mira held the outer perimeter. We have maybe three minutes.</div>
+          <div class="balloon right" style="top:8px;right:8px;max-width:40%">We need to talk. All of us. Tonight.</div>
+        </div>
+      </div>
+
+      <!-- Safe house — Nova tells Soren she knows -->
+      <div class="panel" style="min-height:170px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#1a0a00,#0a0500)"></div>
+        <!-- warm firelight tones -->
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 80%,rgba(255,100,0,.15) 0%,transparent 60%)"></div>
+        <div style="position:absolute;bottom:15%;left:15%">
+          <div style="width:22px;height:26px;background:#c8956a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:28px;height:80px;background:#2a3a6a;border:2px solid var(--ink)"></div>
+        </div>
+        <div style="position:absolute;bottom:15%;right:15%">
+          <div style="width:20px;height:24px;background:#7a5840;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:26px;height:75px;background:#111;border:2px solid var(--ink)"></div>
+        </div>
+        <div class="balloons">
+          <div class="balloon" style="top:8px;left:8px;max-width:50%">I know about the eleven. I know what the recharge does. I know you never told me because you were afraid I'd say no.</div>
+          <div class="balloon right" style="top:8px;right:8px;max-width:45%">Nova—</div>
+          <div class="balloon" style="bottom:15%;left:8px;max-width:50%">I'm not angry. I understand. And I'm going to do it anyway.</div>
+          <div class="balloon right" style="bottom:15%;right:8px;max-width:40%">...I know. That's why I couldn't tell you.</div>
+        </div>
+      </div>
+
+      <!-- The goodbye — Kael and Nova, close, quiet -->
+      <div class="panel" style="min-height:190px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#1a0a00,#0a0500)"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(255,80,0,.1) 0%,transparent 70%)"></div>
+        <!-- Kael and Nova side by side -->
+        <div style="position:absolute;bottom:15%;left:30%">
+          <div style="width:22px;height:26px;background:#c8956a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:28px;height:80px;background:#2a3a6a;border:2px solid var(--ink)"></div>
+        </div>
+        <div style="position:absolute;bottom:15%;left:55%">
+          <div style="width:18px;height:22px;background:#5a3a2a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:24px;height:70px;background:#2a2a3a;border:2px solid var(--ink)"></div>
+        </div>
+        <!-- hands touching between them -->
+        <div style="position:absolute;bottom:30%;left:50%;transform:translateX(-50%);width:20px;height:8px;background:rgba(255,140,0,.4);border-radius:4px;filter:blur(2px)"></div>
+        <div class="balloons">
+          <div class="balloon" style="top:8px;left:8px;max-width:55%">After this — the new person, whoever she is — will she know about you?</div>
+          <div class="balloon right" style="top:8px;right:8px;max-width:40%">No.</div>
+          <div class="balloon" style="bottom:15%;left:8px;max-width:55%">Then I need to say it now, while I still can. So it exists somewhere, even just in memory.</div>
+          <div class="balloon caption" style="bottom:8px;right:8px;max-width:40%;border-color:rgba(255,80,0,.6);color:rgba(255,140,0,.9)">END OF ARC THREE</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div style="max-width:800px;margin:0 auto">
+  <div class="page-footer-nav">
+    <a class="nav-btn" href="issue-08.html">← Issue #8: Battle Lines</a>
+    <span class="nav-issue-label">Issue #9 — The Price</span>
+    <a class="nav-btn" href="../arc4/issue-10.html">Issue #10: Breaking Point →</a>
+  </div>
+</div>
+</body>
+</html>

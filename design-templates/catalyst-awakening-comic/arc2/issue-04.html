@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Catalyst: The Awakening — Issue #4: The Hunted</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=IBM+Plex+Mono:wght@400;600&family=Comic+Neue:wght@400;700&display=swap');
+  :root{--ink:#0d0d0d;--paper:#f0e8d5;--accent:#ff3cac;--accent2:#00cfff;--bg:#0d0d1a;--balloon-bg:#fffef8;--caption-bg:rgba(10,0,20,0.92);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#0a0a0a;color:var(--ink);font-family:'Comic Neue','Oswald',sans-serif;}
+  .comic-topbar{background:var(--bg);color:var(--accent);display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.5rem;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;border-bottom:3px solid var(--accent);}
+  .topbar-series{color:rgba(255,255,255,.6);}
+  .topbar-nav a{color:var(--accent);text-decoration:none;margin-left:1rem;opacity:.7;}
+  .comic-pages{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:4px;background:#0a0a0a;padding:4px;}
+  .comic-page{background:var(--paper);border:2px solid #222;overflow:hidden;}
+  .page-header{display:flex;justify-content:space-between;align-items:center;padding:.3rem .75rem;background:var(--bg);border-bottom:2px solid var(--accent);}
+  .page-num{font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:var(--accent);letter-spacing:.2em;}
+  .page-title-small{font-family:'Bangers',cursive;font-size:.85rem;color:rgba(255,255,255,.5);letter-spacing:.1em;}
+  .panel-grid{display:grid;gap:3px;padding:3px;}
+  .panel{background:#e8e0cc;border:3px solid var(--ink);position:relative;overflow:hidden;min-height:160px;}
+  .balloons{position:absolute;inset:0;pointer-events:none;}
+  .balloon{position:absolute;background:var(--balloon-bg);border:2.5px solid var(--ink);border-radius:18px;padding:.5rem .75rem;max-width:55%;font-family:'Comic Neue',cursive;font-size:.72rem;font-weight:700;line-height:1.35;color:var(--ink);}
+  .balloon::after{content:'';position:absolute;border:12px solid transparent;bottom:-22px;left:20px;border-top-color:var(--ink);}
+  .balloon::before{content:'';position:absolute;border:10px solid transparent;bottom:-18px;left:21px;border-top-color:var(--balloon-bg);z-index:1;}
+  .balloon.right::after{left:auto;right:20px;}
+  .balloon.right::before{left:auto;right:21px;}
+  .balloon.caption{background:var(--caption-bg);border-color:var(--accent);border-radius:4px;color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:.65rem;font-weight:400;letter-spacing:.02em;}
+  .balloon.caption::after,.balloon.caption::before{display:none;}
+  .sfx{position:absolute;font-family:'Bangers',cursive;letter-spacing:.04em;pointer-events:none;z-index:10;}
+  @keyframes energy-pulse{0%{transform:scale(.5);opacity:0}30%{opacity:1}70%{opacity:.8}100%{transform:scale(3);opacity:0}}
+  .page-footer-nav{background:var(--bg);border-top:2px solid var(--accent);display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;}
+  .nav-btn{font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.15em;color:var(--accent);text-decoration:none;text-transform:uppercase;opacity:.7;}
+  .nav-issue-label{font-family:'Bangers',cursive;font-size:.9rem;color:rgba(255,255,255,.5);letter-spacing:.1em;}
+</style>
+</head>
+<body>
+
+<div class="comic-topbar">
+  <span class="topbar-series">Catalyst: The Awakening</span>
+  <span>Arc 2 — Issue #4: The Hunted</span>
+  <nav class="topbar-nav">
+    <a href="../arc1/issue-03.html">← #3</a>
+    <a href="../index.html">Series</a>
+    <a href="issue-05.html">Next →</a>
+  </nav>
+</div>
+
+<div class="comic-pages">
+
+  <!-- COVER -->
+  <div class="comic-page">
+    <div style="background:linear-gradient(160deg,#0d0d1a 0%,#1a001a 60%,#000 100%);aspect-ratio:2/3;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,60,172,0.2) 0%,transparent 60%)"></div>
+      <!-- Neon rain effect -->
+      <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(180deg,transparent,transparent 8px,rgba(0,207,255,0.05) 8px,rgba(0,207,255,0.05) 9px)"></div>
+      <!-- Arc 2 cover image when generated -->
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3B6GNweWH9WBMLniZFolhDvo40E/hf_20260629_093156_0fef45c5-1e72-417e-96ba-1fdad96538c1_min.webp"
+        style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85"
+        onerror="this.style.display='none'">
+      <!-- Street pavement reflection -->
+      <div style="position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,rgba(0,0,15,.7));background-image:radial-gradient(ellipse at 30% 80%,rgba(255,60,172,.3) 0%,transparent 40%),radial-gradient(ellipse at 70% 90%,rgba(0,207,255,.3) 0%,transparent 40%)"></div>
+      <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,10,.95) 60%);padding:3rem 1.5rem 1.5rem;text-align:center">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-bottom:.5rem">Arc Two · Issue #4</div>
+        <div style="font-family:'Bangers',cursive;font-size:2.5rem;color:#fff;letter-spacing:.06em;text-shadow:0 0 20px rgba(255,60,172,.6);line-height:1">Catalyst: The Awakening</div>
+        <div style="font-family:'Bangers',cursive;font-size:4rem;color:var(--accent);letter-spacing:.04em;text-shadow:0 0 30px rgba(255,60,172,.8);line-height:1;margin-top:.1rem">The Hunted</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: Meeting Soren -->
+  <div class="comic-page">
+    <div class="page-header"><span class="page-num">Page 2</span><span class="page-title-small">Catalyst #4 — The Hunted</span></div>
+    <div class="panel-grid" style="grid-template-columns:1fr 1fr;grid-template-rows:auto auto">
+
+      <!-- Soren steps out -->
+      <div class="panel" style="min-height:240px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#1a3020 0%,#0a1a08 100%)"></div>
+        <!-- Soren figure: tall, long coat -->
+        <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center">
+          <!-- Head: shaved, amber eyes -->
+          <div style="width:26px;height:30px;background:#7a5840;border-radius:50%;border:3px solid var(--ink);position:relative">
+            <div style="position:absolute;bottom:8px;left:5px;width:7px;height:5px;background:#cc8800;border-radius:3px"></div>
+            <div style="position:absolute;bottom:8px;right:5px;width:7px;height:5px;background:#cc8800;border-radius:3px"></div>
+          </div>
+          <!-- Long dark coat body -->
+          <div style="width:34px;height:120px;background:#111;border:3px solid var(--ink);border-radius:3px 3px 8px 8px;margin-top:-3px;position:relative">
+            <!-- Coat lapels -->
+            <div style="position:absolute;top:0;left:0;width:0;height:0;border-right:10px solid transparent;border-top:20px solid #222"></div>
+            <div style="position:absolute;top:0;right:0;width:0;height:0;border-left:10px solid transparent;border-top:20px solid #222"></div>
+          </div>
+        </div>
+        <div class="balloons">
+          <div class="balloon caption" style="top:8px;left:8px;max-width:80%">He stepped into the clearing before she could run.</div>
+          <div class="balloon" style="top:8px;right:8px;max-width:50%;font-size:.68rem">My name is Soren Vael. I've been looking for you for three years. I know what you are. And I know what's coming.</div>
+        </div>
+      </div>
+
+      <!-- Nova suspicious -->
+      <div class="panel" style="min-height:240px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#1a3020 0%,#0a1a08 100%)"></div>
+        <!-- Nova face: skeptical -->
+        <div style="position:absolute;top:20%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center">
+          <div style="width:40px;height:48px;background:#c8956a;border-radius:50%;border:3px solid var(--ink);position:relative">
+            <div style="position:absolute;top:-10px;left:-6px;right:-6px;height:22px;background:#1a1a1a;border-radius:50% 50% 0 0"></div>
+            <!-- Skeptical eyes (one raised) -->
+            <div style="position:absolute;bottom:15px;left:8px;width:10px;height:7px;background:#222;border-radius:3px"></div>
+            <div style="position:absolute;bottom:17px;right:8px;width:10px;height:6px;background:#222;border-radius:3px;transform:rotate(-5deg)"></div>
+            <!-- Slight frown -->
+            <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:18px;height:6px;background:#c8956a;border-bottom:2px solid #a07050;border-radius:0 0 50% 50%"></div>
+          </div>
+        </div>
+        <!-- Energy hands at ready -->
+        <div style="position:absolute;bottom:20%;left:20%;width:30px;height:18px;background:#c8956a;border-radius:5px 12px 10px 5px;border:2px solid var(--ink);box-shadow:0 0 10px rgba(0,207,255,.7)"></div>
+        <div style="position:absolute;bottom:20%;right:20%;width:30px;height:18px;background:#c8956a;border-radius:12px 5px 5px 10px;border:2px solid var(--ink);box-shadow:0 0 10px rgba(0,207,255,.7)"></div>
+        <div class="balloons">
+          <div class="balloon" style="top:8px;right:8px;max-width:55%">Three years? You've been stalking me for three years?</div>
+          <div class="balloon right" style="bottom:10%;right:5%;max-width:55%">Monitoring. There's a difference. Also — you have about forty seconds before the Nexus backup team arrives.</div>
+        </div>
+      </div>
+
+      <!-- Ambush panel -->
+      <div class="panel" style="grid-column:1/3;min-height:180px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a1020 0%,#050810 100%)"></div>
+        <!-- Urban alley setting, neon reflected in wet pavement -->
+        <div style="position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(180deg,#1a2030,#101520)"></div>
+        <!-- Puddle reflections -->
+        <div style="position:absolute;bottom:10%;left:20%;width:60px;height:15px;background:radial-gradient(ellipse,rgba(255,60,172,.3) 0%,transparent 100%)"></div>
+        <div style="position:absolute;bottom:10%;right:25%;width:40px;height:10px;background:radial-gradient(ellipse,rgba(0,207,255,.3) 0%,transparent 100%)"></div>
+        <!-- Multiple gunmen -->
+        <div style="position:absolute;bottom:28%;left:5%;display:flex;gap:15px">
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div style="width:14px;height:16px;background:#1a1a2a;border-radius:50%;border:2px solid #333"></div>
+            <div style="width:18px;height:30px;background:#222;border:2px solid #333;border-radius:2px"></div>
+            <div style="position:absolute;top:5px;right:-5px;width:25px;height:5px;background:#444;transform:rotate(-10deg)"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div style="width:14px;height:16px;background:#1a1a2a;border-radius:50%;border:2px solid #333"></div>
+            <div style="width:18px;height:30px;background:#222;border:2px solid #333;border-radius:2px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div style="width:14px;height:16px;background:#1a1a2a;border-radius:50%;border:2px solid #333"></div>
+            <div style="width:18px;height:30px;background:#222;border:2px solid #333;border-radius:2px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div style="width:14px;height:16px;background:#1a1a2a;border-radius:50%;border:2px solid #333"></div>
+            <div style="width:18px;height:30px;background:#222;border:2px solid #333;border-radius:2px"></div>
+          </div>
+        </div>
+        <!-- Red laser dots -->
+        <div style="position:absolute;top:45%;left:50%;width:4px;height:4px;background:#f00;border-radius:50%;box-shadow:0 0 4px #f00"></div>
+        <div class="sfx" style="font-size:1.2rem;top:8px;right:10%;color:#ff3cac">NEXUS ALPHA — ALL UNITS CONVERGE</div>
+        <div class="balloons">
+          <div class="balloon caption" style="bottom:8px;left:8px;max-width:55%">He had been right. To the second.</div>
+          <div class="balloon" style="bottom:8px;right:8px;max-width:40%;color:#0d0d0d">Okay. Forty seconds. What do we do?</div>
+          <div class="balloon right" style="bottom:35px;right:8px;max-width:40%">You fight. I watch. Decide later.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: The fight, Soren saves her -->
+  <div class="comic-page">
+    <div class="page-header"><span class="page-num">Page 3</span><span class="page-title-small">Catalyst #4 — The Hunted</span></div>
+    <div class="panel-grid" style="grid-template-columns:1fr 2fr">
+
+      <!-- Soren saves her - single dramatic moment -->
+      <div class="panel" style="grid-column:1/3;min-height:280px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0d0d1a 0%,#1a000a 100%)"></div>
+        <!-- Nova pinned to wall by energy net -->
+        <div style="position:absolute;bottom:10%;right:20%">
+          <div style="display:flex;flex-direction:column;align-items:center;position:relative">
+            <div style="width:26px;height:30px;background:#c8956a;border-radius:50%;border:3px solid var(--ink)"></div>
+            <div style="width:34px;height:55px;background:#2a3a6a;border:3px solid var(--ink);border-radius:4px"></div>
+            <!-- Energy net covering her -->
+            <div style="position:absolute;inset:-5px;border:3px solid rgba(255,60,172,.6);border-radius:4px;animation:none">
+              <div style="position:absolute;top:30%;left:0;right:0;height:1px;background:rgba(255,60,172,.4)"></div>
+              <div style="position:absolute;top:60%;left:0;right:0;height:1px;background:rgba(255,60,172,.4)"></div>
+              <div style="position:absolute;left:30%;top:0;bottom:0;width:1px;background:rgba(255,60,172,.4)"></div>
+              <div style="position:absolute;left:60%;top:0;bottom:0;width:1px;background:rgba(255,60,172,.4)"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Soren with his weapon - disrupting the device -->
+        <div style="position:absolute;bottom:15%;left:15%">
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div style="width:22px;height:26px;background:#7a5840;border-radius:50%;border:3px solid var(--ink)"></div>
+            <div style="width:30px;height:90px;background:#111;border:3px solid var(--ink);border-radius:3px 3px 6px 6px"></div>
+            <!-- Arm extended with device -->
+            <div style="position:absolute;top:35%;right:-50px;width:50px;height:6px;background:#222;border:2px solid var(--ink);border-radius:3px;transform:rotate(-10deg)">
+              <div style="position:absolute;right:-8px;top:-6px;width:16px;height:18px;background:#333;border:2px solid var(--ink);border-radius:2px;box-shadow:0 0 8px rgba(255,100,0,.8)"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Flash of disruption -->
+        <div style="position:absolute;top:30%;right:30%;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,0,.6) 0%,transparent 70%);filter:blur(3px)"></div>
+        <div class="sfx" style="font-size:2rem;top:10%;left:10%;color:#ff8c00;text-shadow:2px 2px 0 rgba(0,0,0,.8)">CRACKT!</div>
+        <div class="balloons">
+          <div class="balloon caption" style="bottom:8px;left:8px;max-width:55%">One time. He saved her life one time. That was the deal.</div>
+          <div class="balloon" style="top:10%;right:8%;max-width:42%">You could have let me handle that!</div>
+          <div class="balloon right" style="top:35%;right:8%;max-width:42%">You had a CE suppression net wrapped around your nervous system. No. You couldn't.</div>
+        </div>
+      </div>
+
+      <!-- 48 hours panel -->
+      <div class="panel" style="grid-column:1/3;min-height:140px">
+        <div style="position:absolute;inset:0;background:linear-gradient(90deg,#0d0d1a,#1a001a,#0d0d1a)"></div>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center">
+          <div style="font-family:'Bangers',cursive;font-size:3.5rem;color:var(--accent);letter-spacing:.08em;text-shadow:0 0 20px rgba(255,60,172,.6)">48 HOURS</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.25em;color:rgba(255,255,255,.5);text-transform:uppercase;margin-top:.3rem">That was her offer.</div>
+        </div>
+        <div class="balloons">
+          <div class="balloon caption" style="bottom:8px;left:8px;max-width:50%">She agreed to forty-eight hours. Not a second more.</div>
+          <div class="balloon caption" style="bottom:8px;right:8px;max-width:40%">Soren said: "I know."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="max-width:800px;margin:0 auto">
+  <div class="page-footer-nav">
+    <a class="nav-btn" href="../arc1/issue-03.html">← Issue #3: First Steps</a>
+    <span class="nav-issue-label">Issue #4 — The Hunted</span>
+    <a class="nav-btn" href="issue-05.html">Issue #5: Allies →</a>
+  </div>
+</div>
+</body>
+</html>

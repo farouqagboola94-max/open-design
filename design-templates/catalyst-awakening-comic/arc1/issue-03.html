@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Catalyst: The Awakening — Issue #3: First Steps</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=IBM+Plex+Mono:wght@400;600&family=Comic+Neue:wght@400;700&display=swap');
+  :root{--ink:#0d0d0d;--paper:#f0e8d5;--accent:#00cfff;--bg:#0d1b4b;--balloon-bg:#fffef8;--caption-bg:rgba(0,20,60,0.92);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#111;color:var(--ink);font-family:'Comic Neue','Oswald',sans-serif;}
+  .comic-topbar{background:var(--bg);color:var(--accent);display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.5rem;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;border-bottom:3px solid var(--accent);}
+  .topbar-series{color:rgba(255,255,255,.6);}
+  .topbar-nav a{color:var(--accent);text-decoration:none;margin-left:1rem;opacity:.7;}
+  .comic-pages{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:4px;background:#111;padding:4px;}
+  .comic-page{background:var(--paper);border:2px solid #333;overflow:hidden;}
+  .page-header{display:flex;justify-content:space-between;align-items:center;padding:.3rem .75rem;background:var(--bg);border-bottom:2px solid var(--accent);}
+  .page-num{font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:var(--accent);letter-spacing:.2em;}
+  .page-title-small{font-family:'Bangers',cursive;font-size:.85rem;color:rgba(255,255,255,.5);letter-spacing:.1em;}
+  .panel-grid{display:grid;gap:3px;padding:3px;}
+  .panel{background:#e8e0cc;border:3px solid var(--ink);position:relative;overflow:hidden;min-height:160px;}
+  .balloons{position:absolute;inset:0;pointer-events:none;}
+  .balloon{position:absolute;background:var(--balloon-bg);border:2.5px solid var(--ink);border-radius:18px;padding:.5rem .75rem;max-width:55%;font-family:'Comic Neue',cursive;font-size:.72rem;font-weight:700;line-height:1.35;color:var(--ink);}
+  .balloon::after{content:'';position:absolute;border:12px solid transparent;bottom:-22px;left:20px;border-top-color:var(--ink);}
+  .balloon::before{content:'';position:absolute;border:10px solid transparent;bottom:-18px;left:21px;border-top-color:var(--balloon-bg);z-index:1;}
+  .balloon.right::after{left:auto;right:20px;}
+  .balloon.right::before{left:auto;right:21px;}
+  .balloon.caption{background:var(--caption-bg);border-color:var(--accent);border-radius:4px;color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:.65rem;font-weight:400;letter-spacing:.02em;}
+  .balloon.caption::after,.balloon.caption::before{display:none;}
+  .sfx{position:absolute;font-family:'Bangers',cursive;letter-spacing:.04em;pointer-events:none;z-index:10;}
+  .gif-badge{position:absolute;top:8px;right:8px;background:rgba(255,60,0,.9);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;padding:.2em .5em;border-radius:2px;z-index:20;}
+  @keyframes fold-step{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}40%{opacity:0;transform:translate(-50%,-50%) scale(.3)}41%{opacity:0;transform:translate(100px,-50%) scale(.3)}100%{opacity:1;transform:translate(100px,-50%) scale(1)}}
+  @keyframes energy-pulse{0%{transform:scale(.5);opacity:0}30%{opacity:1}70%{opacity:.8}100%{transform:scale(3);opacity:0}}
+  .page-footer-nav{background:var(--bg);border-top:2px solid var(--accent);display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;}
+  .nav-btn{font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.15em;color:var(--accent);text-decoration:none;text-transform:uppercase;opacity:.7;}
+  .nav-issue-label{font-family:'Bangers',cursive;font-size:.9rem;color:rgba(255,255,255,.5);letter-spacing:.1em;}
+</style>
+</head>
+<body>
+
+<div class="comic-topbar">
+  <span class="topbar-series">Catalyst: The Awakening</span>
+  <span>Arc 1 — Issue #3: First Steps</span>
+  <nav class="topbar-nav">
+    <a href="issue-02.html">← #2</a>
+    <a href="../index.html">Series</a>
+    <a href="../arc2/issue-04.html">Next Arc →</a>
+  </nav>
+</div>
+
+<div class="comic-pages">
+
+  <!-- COVER -->
+  <div class="comic-page">
+    <div style="background:linear-gradient(160deg,#041828 0%,#001422 60%,#000 100%);aspect-ratio:2/3;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(0,207,255,.2) 0%,transparent 60%)"></div>
+      <!-- Forest/trees silhouette -->
+      <div style="position:absolute;bottom:0;left:0;right:0;height:40%">
+        <div style="position:absolute;bottom:0;left:5%;width:30px;background:#0a1020;height:120px;clip-path:polygon(50% 0%,100% 100%,0% 100%)"></div>
+        <div style="position:absolute;bottom:0;left:15%;width:40px;background:#0a1020;height:160px;clip-path:polygon(50% 0%,100% 100%,0% 100%)"></div>
+        <div style="position:absolute;bottom:0;right:5%;width:35px;background:#0a1020;height:140px;clip-path:polygon(50% 0%,100% 100%,0% 100%)"></div>
+        <div style="position:absolute;bottom:0;right:15%;width:25px;background:#0a1020;height:100px;clip-path:polygon(50% 0%,100% 100%,0% 100%)"></div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:20%;background:#050a10"></div>
+      </div>
+      <!-- Nova hovering, teleport glow -->
+      <div style="position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center">
+        <div style="width:38px;height:46px;background:#c8956a;border-radius:50%;border:3px solid #0d0d0d"></div>
+        <div style="width:50px;height:80px;background:#2a3a6a;border:3px solid #0d0d0d;border-radius:4px;margin-top:-3px"></div>
+        <div style="position:absolute;inset:-20px;border-radius:50%;border:2px solid rgba(0,207,255,.5);animation:energy-pulse 1.2s ease-out infinite"></div>
+        <div style="position:absolute;inset:-30px;border-radius:50%;border:2px solid rgba(0,207,255,.3);animation:energy-pulse 1.2s ease-out .4s infinite"></div>
+        <div style="position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);width:60%;height:10px;background:rgba(0,207,255,.3);border-radius:50%;filter:blur(4px)"></div>
+      </div>
+      <!-- Stars -->
+      <div style="position:absolute;top:5%;left:30%;width:2px;height:2px;background:#fff;border-radius:50%"></div>
+      <div style="position:absolute;top:12%;left:60%;width:1px;height:1px;background:#fff;border-radius:50%"></div>
+      <div style="position:absolute;top:8%;left:80%;width:2px;height:2px;background:#fff;border-radius:50%"></div>
+      <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,10,.95) 60%);padding:3rem 1.5rem 1.5rem;text-align:center">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-bottom:.5rem">Arc One · Issue #3</div>
+        <div style="font-family:'Bangers',cursive;font-size:2.5rem;color:#fff;letter-spacing:.06em;text-shadow:0 0 20px rgba(0,207,255,.6);line-height:1">Catalyst: The Awakening</div>
+        <div style="font-family:'Bangers',cursive;font-size:4rem;color:var(--accent);letter-spacing:.04em;text-shadow:0 0 30px rgba(0,207,255,.8);line-height:1;margin-top:.1rem">First Steps</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: In the woods, training -->
+  <div class="comic-page">
+    <div class="page-header"><span class="page-num">Page 2</span><span class="page-title-small">Catalyst #3 — First Steps</span></div>
+    <div class="panel-grid" style="grid-template-columns:repeat(3,1fr)">
+
+      <!-- Wide shot: woodland camp -->
+      <div class="panel" style="grid-column:1/4;min-height:200px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#1a3020 0%,#0d2010 60%,#050f05 100%)"></div>
+        <!-- Trees -->
+        <div style="position:absolute;bottom:0;left:3%;width:20px;height:150px;background:#0a1a08"></div>
+        <div style="position:absolute;bottom:0;left:2%;width:40px;height:120px;background:#0a1a08;clip-path:polygon(50% 0%,100% 100%,0% 100%)"></div>
+        <div style="position:absolute;bottom:0;right:3%;width:20px;height:160px;background:#0a1a08"></div>
+        <div style="position:absolute;bottom:0;right:2%;width:35px;height:110px;background:#0a1a08;clip-path:polygon(50% 0%,100% 100%,0% 100%)"></div>
+        <!-- Small fire -->
+        <div style="position:absolute;bottom:8%;left:50%;transform:translateX(-50%)">
+          <div style="width:20px;height:25px;background:linear-gradient(180deg,#ff8c00,#ff4400,#ff0);border-radius:50% 50% 30% 30%;filter:drop-shadow(0 0 8px #ff6600);animation:energy-pulse 0.6s ease-in-out infinite alternate"></div>
+          <div style="width:30px;height:6px;background:#444;border-radius:2px;margin-top:2px"></div>
+        </div>
+        <!-- Nova sitting, contemplating -->
+        <div style="position:absolute;bottom:12%;left:55%;display:flex;flex-direction:column;align-items:center">
+          <div style="width:22px;height:26px;background:#c8956a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:32px;height:40px;background:#2a3a6a;border:2px solid var(--ink);border-radius:3px;margin-top:-2px"></div>
+        </div>
+        <div class="balloons">
+          <div class="balloon caption" style="top:8px;left:8px;max-width:60%">Mt. Rainier National Forest. Day 4.</div>
+          <div class="balloon caption" style="top:8px;right:8px;max-width:40%">She has three protein bars, a tent, and no plan.</div>
+          <div class="balloon" style="bottom:15%;right:10%;max-width:42%">Okay. Hypothesis: I can control this. Let's start with something small.</div>
+        </div>
+      </div>
+
+      <!-- Panel: first controlled spark -->
+      <div class="panel" style="min-height:160px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#041828 0%,#02100e 100%)"></div>
+        <!-- Hands cupped, tiny spark -->
+        <div style="position:absolute;bottom:20%;left:50%;transform:translateX(-50%);display:flex;gap:4px">
+          <div style="width:35px;height:22px;background:#c8956a;border-radius:5px 12px 10px 5px;border:2px solid var(--ink)"></div>
+          <div style="width:35px;height:22px;background:#c8956a;border-radius:12px 5px 5px 10px;border:2px solid var(--ink)"></div>
+          <!-- Tiny controlled spark in center -->
+          <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:radial-gradient(circle,#fff 20%,var(--accent) 60%,transparent 100%);border-radius:50%;filter:drop-shadow(0 0 4px var(--accent))"></div>
+        </div>
+        <div class="balloons">
+          <div class="balloon caption" style="top:8px;left:8px;max-width:90%">Hour three: a spark the size of a dime. She cried.</div>
+        </div>
+      </div>
+
+      <!-- Panel: levitating rocks -->
+      <div class="panel" style="min-height:160px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#1a3020 0%,#0d2010 100%)"></div>
+        <!-- Floating rocks -->
+        <div style="position:absolute;top:25%;left:20%;width:18px;height:12px;background:#666;border:2px solid #444;border-radius:2px;transform:rotate(-10deg)"></div>
+        <div style="position:absolute;top:20%;left:45%;width:24px;height:16px;background:#777;border:2px solid #444;border-radius:2px;transform:rotate(5deg)"></div>
+        <div style="position:absolute;top:30%;right:15%;width:14px;height:10px;background:#555;border:2px solid #333;border-radius:2px;transform:rotate(-5deg)"></div>
+        <!-- Nova with hand raised -->
+        <div style="position:absolute;bottom:10%;left:50%;transform:translateX(-50%)">
+          <div style="width:18px;height:22px;background:#c8956a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:24px;height:38px;background:#2a3a6a;border:2px solid var(--ink);border-radius:3px;margin-top:-2px;position:relative">
+            <div style="position:absolute;top:10px;right:-25px;width:25px;height:4px;background:#c8956a;border:2px solid var(--ink);border-radius:2px;transform:rotate(-60deg);transform-origin:left center"></div>
+          </div>
+        </div>
+        <!-- Energy lines connecting hand to rocks -->
+        <div style="position:absolute;top:27%;left:32%;width:40px;height:1px;background:rgba(0,207,255,.4);transform:rotate(-30deg)"></div>
+        <div class="balloons">
+          <div class="balloon caption" style="bottom:8px;right:8px;max-width:60%">Day 2. She was getting better.</div>
+        </div>
+      </div>
+
+      <!-- Panel: first fold-step attempt -->
+      <div class="panel" style="min-height:160px">
+        <div class="gif-badge">GIF MOMENT</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#041828 0%,#020c14 100%)"></div>
+        <!-- Nova mid-teleport: fading out at left, appearing at right -->
+        <div style="position:absolute;bottom:15%;left:15%;display:flex;flex-direction:column;align-items:center;opacity:.3;filter:blur(2px)">
+          <div style="width:18px;height:22px;background:#c8956a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:24px;height:38px;background:#2a3a6a;border:2px solid var(--ink);border-radius:3px"></div>
+        </div>
+        <!-- Arrival point -->
+        <div style="position:absolute;bottom:15%;right:15%;display:flex;flex-direction:column;align-items:center">
+          <div style="width:18px;height:22px;background:#c8956a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:24px;height:38px;background:#2a3a6a;border:2px solid var(--ink);border-radius:3px"></div>
+          <div style="position:absolute;inset:-8px;border-radius:8px;border:2px solid rgba(0,207,255,.7)"></div>
+        </div>
+        <!-- Warp trail -->
+        <div style="position:absolute;bottom:30%;left:25%;right:25%;height:2px;background:linear-gradient(90deg,rgba(0,207,255,.6),rgba(255,255,255,.8),rgba(0,207,255,.6));border-radius:1px;filter:blur(1px)"></div>
+        <div class="sfx" style="font-size:1.5rem;top:15%;left:30%;color:var(--accent)">BLINK</div>
+        <div class="balloons">
+          <div class="balloon caption" style="bottom:8px;left:8px;max-width:80%">Day 3. She called it a "fold-step." Five meters. Perfectly controlled.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: The Nexus ambush -->
+  <div class="comic-page">
+    <div class="page-header"><span class="page-num">Page 3</span><span class="page-title-small">Catalyst #3 — First Steps</span></div>
+    <div class="panel-grid" style="grid-template-columns:2fr 1fr;grid-template-rows:auto auto auto">
+
+      <!-- Nexus approaching through trees -->
+      <div class="panel" style="grid-column:1/3;min-height:160px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a1a08 0%,#050f05 100%)"></div>
+        <!-- Soldiers silhouettes in forest -->
+        <div style="position:absolute;bottom:0;display:flex;gap:20px;left:10%">
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.7">
+            <div style="width:16px;height:18px;background:#1a1a2a;border-radius:50%;border:2px solid #333"></div>
+            <div style="width:22px;height:35px;background:#222;border:2px solid #333;border-radius:2px"></div>
+            <div style="position:absolute;bottom:35px;right:0;width:30px;height:6px;background:#333;transform:rotate(-5deg)"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div style="width:16px;height:18px;background:#1a1a2a;border-radius:50%;border:2px solid #333"></div>
+            <div style="width:22px;height:35px;background:#222;border:2px solid #333;border-radius:2px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;opacity:.6">
+            <div style="width:16px;height:18px;background:#1a1a2a;border-radius:50%;border:2px solid #333"></div>
+            <div style="width:22px;height:35px;background:#222;border:2px solid #333;border-radius:2px"></div>
+          </div>
+        </div>
+        <!-- Targeting laser -->
+        <div style="position:absolute;top:40%;left:15%;width:200px;height:1px;background:linear-gradient(90deg,rgba(255,0,0,.8),transparent);transform:rotate(5deg)"></div>
+        <div class="balloons">
+          <div class="balloon caption" style="top:8px;right:8px;max-width:50%">Day 4. They found her in under 72 hours. Faster than she'd hoped. Exactly as fast as she'd feared.</div>
+        </div>
+      </div>
+
+      <!-- Nova surrounded -->
+      <div class="panel" style="min-height:200px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#041828 0%,#020c14 100%)"></div>
+        <!-- Nova center, energy up -->
+        <div style="position:absolute;bottom:15%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center">
+          <div style="width:24px;height:28px;background:#c8956a;border-radius:50%;border:2px solid var(--ink)"></div>
+          <div style="width:32px;height:50px;background:#2a3a6a;border:2px solid var(--ink);border-radius:3px"></div>
+          <div style="position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(0,207,255,.7);animation:energy-pulse 1s ease-out infinite"></div>
+        </div>
+        <!-- Soldiers surrounding (top + sides) -->
+        <div style="position:absolute;top:8%;left:5%;width:16px;height:18px;background:#1a1a2a;border-radius:50%;border:2px solid #444"></div>
+        <div style="position:absolute;top:8%;right:5%;width:16px;height:18px;background:#1a1a2a;border-radius:50%;border:2px solid #444"></div>
+        <div class="balloons">
+          <div class="balloon" style="top:8px;right:8px;max-width:55%;font-size:.65rem">Nexus Containment Team Six to base: we have eyes on the subject.</div>
+          <div class="balloon" style="bottom:15%;right:8%;max-width:45%">...Six against one? That's supposed to be enough?</div>
+        </div>
+      </div>
+
+      <!-- The fight: energy blast -->
+      <div class="panel" style="min-height:200px">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#003366 0%,#000820 50%,#000 100%)"></div>
+        <!-- Energy wave -->
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)">
+          <div style="width:80px;height:80px;border-radius:50%;border:4px solid rgba(0,207,255,.9);animation:energy-pulse 0.8s ease-out infinite"></div>
+          <div style="position:absolute;inset:-20px;border-radius:50%;border:3px solid rgba(0,207,255,.6);animation:energy-pulse 0.8s .2s ease-out infinite"></div>
+          <div style="position:absolute;inset:-40px;border-radius:50%;border:2px solid rgba(0,207,255,.3);animation:energy-pulse 0.8s .4s ease-out infinite"></div>
+        </div>
+        <!-- Soldiers thrown back -->
+        <div style="position:absolute;top:20%;left:5%;transform:rotate(-30deg);display:flex;flex-direction:column;align-items:center;opacity:.7">
+          <div style="width:14px;height:16px;background:#333;border-radius:50%;border:2px solid #555"></div>
+          <div style="width:18px;height:30px;background:#222;border:2px solid #444;border-radius:2px"></div>
+        </div>
+        <div style="position:absolute;top:15%;right:5%;transform:rotate(25deg);display:flex;flex-direction:column;align-items:center;opacity:.7">
+          <div style="width:14px;height:16px;background:#333;border-radius:50%;border:2px solid #555"></div>
+          <div style="width:18px;height:30px;background:#222;border:2px solid #444;border-radius:2px"></div>
+        </div>
+        <div class="sfx" style="font-size:3rem;top:5%;left:20%;color:var(--accent);text-shadow:2px 2px 0 rgba(0,0,30,.8)">BOOM!</div>
+        <div class="balloons">
+          <div class="balloon caption" style="bottom:8px;left:8px;max-width:80%">They weren't enough.</div>
+        </div>
+      </div>
+
+      <!-- Final panel: Soren watching from trees -->
+      <div class="panel" style="grid-column:1/3;min-height:160px">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a1a08 0%,#050f05 100%)"></div>
+        <!-- Tree line -->
+        <div style="position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(180deg,#0a1a08,#050f05)"></div>
+        <!-- Trees silhouettes -->
+        <div style="position:absolute;bottom:0;right:15%;width:15px;height:200px;background:#040c04"></div>
+        <div style="position:absolute;bottom:0;right:12%;width:40px;height:150px;clip-path:polygon(50% 0%,100% 100%,0% 100%);background:#040c04"></div>
+        <!-- Soren silhouette watching -->
+        <div style="position:absolute;bottom:0;right:20%;display:flex;flex-direction:column;align-items:center;opacity:.4">
+          <div style="width:18px;height:22px;background:#1a1a1a;border-radius:50%"></div>
+          <div style="width:26px;height:80px;background:#111;border-radius:2px"></div>
+        </div>
+        <!-- Nova in background, shaking hands -->
+        <div style="position:absolute;bottom:10%;left:30%">
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div style="width:20px;height:24px;background:#c8956a;border-radius:50%;border:2px solid var(--ink)"></div>
+            <div style="width:28px;height:44px;background:#2a3a6a;border:2px solid var(--ink);border-radius:3px"></div>
+          </div>
+        </div>
+        <div class="balloons">
+          <div class="balloon caption" style="top:8px;left:8px;max-width:55%">She stood in the aftermath and looked at her shaking hands.</div>
+          <div class="balloon" style="top:8px;right:8px;max-width:45%">I did that. I did all of that.</div>
+          <div class="balloon caption" style="bottom:8px;left:8px;max-width:65%;border-color:rgba(0,207,255,.4)">Sixty meters to her left, half-hidden in the pines, a man who had watched eleven people become what she was becoming quietly decided to introduce himself.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="max-width:800px;margin:0 auto">
+  <div class="page-footer-nav">
+    <a class="nav-btn" href="issue-02.html">← Issue #2: Awakening</a>
+    <span class="nav-issue-label">Issue #3 — First Steps</span>
+    <a class="nav-btn" href="../arc2/issue-04.html">Arc 2: The Hunted →</a>
+  </div>
+</div>
+
+</body>
+</html>

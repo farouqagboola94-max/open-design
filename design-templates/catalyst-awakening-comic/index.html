@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalyst: The Awakening — Complete Series</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Oswald:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+  :root {
+    --arc1: #0d1b4b;
+    --arc1-accent: #00cfff;
+    --arc2: #0d0d1a;
+    --arc2-accent: #ff3cac;
+    --arc3: #1a0800;
+    --arc3-accent: #ff8c00;
+    --arc4: #0a0a0a;
+    --arc4-accent: #ffd700;
+    --ink: #0d0d0d;
+    --paper: #f0e8d5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0a0a0a;
+    color: #f0e8d5;
+    font-family: 'Oswald', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: radial-gradient(ellipse at 50% 30%, #001233 0%, #000 70%);
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(0,207,255,0.04) 40px, rgba(0,207,255,0.04) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0,207,255,0.04) 40px, rgba(0,207,255,0.04) 41px);
+    pointer-events: none;
+  }
+
+  .energy-ring {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,207,255,0.15);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -60%);
+    animation: pulse-ring 4s ease-in-out infinite;
+  }
+  .energy-ring:nth-child(2) { width: 900px; height: 900px; animation-delay: -1.5s; border-color: rgba(0,207,255,0.08); }
+  .energy-ring:nth-child(3) { width: 1200px; height: 1200px; animation-delay: -3s; border-color: rgba(0,207,255,0.04); }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: translate(-50%, -60%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -60%) scale(1.05); opacity: 0.6; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: #00cfff;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .hero-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(4rem, 12vw, 9rem);
+    letter-spacing: 0.04em;
+    text-align: center;
+    line-height: 0.9;
+    position: relative;
+    text-shadow:
+      0 0 40px rgba(0,207,255,0.6),
+      0 0 80px rgba(0,207,255,0.3),
+      4px 4px 0 #001844;
+    color: #fff;
+  }
+
+  .hero-title span {
+    display: block;
+    font-size: 0.45em;
+    letter-spacing: 0.12em;
+    color: #00cfff;
+    text-shadow: 0 0 20px rgba(0,207,255,0.8);
+    margin-top: 0.2em;
+  }
+
+  .hero-subtitle {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: rgba(240,232,213,0.7);
+    margin-top: 2rem;
+    text-align: center;
+    max-width: 500px;
+    position: relative;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .meta-item {
+    text-align: center;
+  }
+  .meta-num {
+    font-family: 'Bangers', cursive;
+    font-size: 2.5rem;
+    color: #00cfff;
+    display: block;
+  }
+  .meta-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+  }
+
+  .scroll-cta {
+    margin-top: 4rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: rgba(0,207,255,0.6);
+    text-transform: uppercase;
+    animation: blink 2s ease-in-out infinite;
+    position: relative;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ARC SECTIONS */
+  .arc-section {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .arc-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .arc-number {
+    font-family: 'Bangers', cursive;
+    font-size: 6rem;
+    line-height: 1;
+    opacity: 0.12;
+    position: absolute;
+  }
+
+  .arc-info { position: relative; }
+
+  .arc-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 0.25em 0.75em;
+    border-radius: 2px;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+  }
+
+  .arc-title {
+    font-family: 'Bangers', cursive;
+    font-size: 3.5rem;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  .arc-logline {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(240,232,213,0.6);
+    margin-top: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ISSUE GRID */
+  .issues-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .issue-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+  .issue-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent, rgba(255,255,255,0.3));
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 0 0 1px var(--accent, rgba(255,255,255,0.1));
+  }
+
+  .issue-cover {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    display: block;
+    background: rgba(255,255,255,0.05);
+    position: relative;
+  }
+
+  .issue-cover-placeholder {
+    width: 100%;
+    aspect-ratio: 2/3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bangers', cursive;
+    gap: 0.5rem;
+  }
+
+  .issue-num-big {
+    font-size: 5rem;
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  .issue-card-body {
+    padding: 1rem 1rem 1.25rem;
+  }
+
+  .issue-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 0.25rem;
+  }
+
+  .issue-title {
+    font-family: 'Bangers', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .issue-synopsis {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: rgba(240,232,213,0.55);
+    line-height: 1.5;
+  }
+
+  .issue-read-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent, #fff);
+    opacity: 0.7;
+  }
+
+  /* ARC 1 */
+  .arc1-section { }
+  .arc1-section .arc-tag { background: rgba(0,207,255,0.12); color: #00cfff; }
+  .arc1-section .arc-title { color: #00cfff; text-shadow: 0 0 20px rgba(0,207,255,0.4); }
+  .arc1-section .issue-card { --accent: #00cfff; }
+  .arc1-section .issue-cover-placeholder { background: linear-gradient(135deg, #0d1b4b 0%, #001233 100%); color: #00cfff; }
+
+  /* ARC 2 */
+  .arc2-section .arc-tag { background: rgba(255,60,172,0.12); color: #ff3cac; }
+  .arc2-section .arc-title { color: #ff3cac; text-shadow: 0 0 20px rgba(255,60,172,0.4); }
+  .arc2-section .issue-card { --accent: #ff3cac; }
+  .arc2-section .issue-cover-placeholder { background: linear-gradient(135deg, #0d0d1a 0%, #1a001a 100%); color: #ff3cac; }
+
+  /* ARC 3 */
+  .arc3-section .arc-tag { background: rgba(255,140,0,0.12); color: #ff8c00; }
+  .arc3-section .arc-title { color: #ff8c00; text-shadow: 0 0 20px rgba(255,140,0,0.4); }
+  .arc3-section .issue-card { --accent: #ff8c00; }
+  .arc3-section .issue-cover-placeholder { background: linear-gradient(135deg, #1a0800 0%, #2a1000 100%); color: #ff8c00; }
+
+  /* ARC 4 */
+  .arc4-section .arc-tag { background: rgba(255,215,0,0.12); color: #ffd700; }
+  .arc4-section .arc-title { color: #ffd700; text-shadow: 0 0 20px rgba(255,215,0,0.4); }
+  .arc4-section .issue-card { --accent: #ffd700; }
+  .arc4-section .issue-cover-placeholder { background: linear-gradient(135deg, #0a0a0a 0%, #1a1400 100%); color: #ffd700; }
+
+  /* DIVIDER */
+  .arc-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.2);
+    text-transform: uppercase;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  @media (max-width: 768px) {
+    .issues-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-meta { gap: 2rem; }
+  }
+  @media (max-width: 480px) {
+    .issues-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="energy-ring"></div>
+  <div class="energy-ring"></div>
+  <div class="energy-ring"></div>
+
+  <div class="hero-eyebrow">Open Design Comics Presents</div>
+
+  <h1 class="hero-title">
+    Catalyst
+    <span>The Awakening</span>
+  </h1>
+
+  <p class="hero-subtitle">
+    A quantum physicist. An ancient energy. A choice between humanity and transcendence.
+  </p>
+
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="meta-num">4</span>
+      <span class="meta-label">Arcs</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-num">12</span>
+      <span class="meta-label">Issues</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-num">6</span>
+      <span class="meta-label">GIF Moments</span>
+    </div>
+  </div>
+
+  <div class="scroll-cta">▼ Read the Series ▼</div>
+</section>
+
+<!-- ARC 1 -->
+<section class="arc-section arc1-section">
+  <div class="arc-header">
+    <div style="position:relative; padding-left: 4rem;">
+      <div class="arc-number">1</div>
+      <div class="arc-info">
+        <div class="arc-tag">Arc One · Issues #1–3</div>
+        <div class="arc-title">The Spark</div>
+        <div class="arc-logline">Discovery. Transformation. The moment everything changes.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="issues-grid">
+    <a class="issue-card arc1-section" href="arc1/issue-01.html">
+      <img class="issue-cover"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_3B6GNweWH9WBMLniZFolhDvo40E/hf_20260629_092959_0dafa8d6-31c6-4fac-9152-e717012b0124_min.webp"
+        alt="Arc 1 Cover — The Spark"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="issue-cover-placeholder" style="display:none">
+        <span class="issue-num-big">#1</span>
+        <span style="font-size:1.2rem;letter-spacing:0.1em">THE SPARK</span>
+      </div>
+      <div class="issue-card-body">
+        <div class="issue-label">Issue #1</div>
+        <div class="issue-title">Origin</div>
+        <div class="issue-synopsis">Deep in the Meridian Institute, Dr. Elena Chen discovers a sealed chamber — and inside it, something that should not exist. When she touches it, the crystal chooses her.</div>
+        <div class="issue-read-btn">Read Now →</div>
+      </div>
+    </a>
+
+    <a class="issue-card arc1-section" href="arc1/issue-02.html">
+      <div class="issue-cover-placeholder">
+        <span class="issue-num-big">#2</span>
+        <span style="font-size:1.2rem;letter-spacing:0.1em">AWAKENING</span>
+      </div>
+      <div class="issue-card-body">
+        <div class="issue-label">Issue #2</div>
+        <div class="issue-title">Awakening</div>
+        <div class="issue-synopsis">Elena tries to hold her life together. The energy won't let her. Every emotion becomes a discharge. Nexus Corporation has already noticed the anomaly.</div>
+        <div class="issue-read-btn">Read Now →</div>
+      </div>
+    </a>
+
+    <a class="issue-card arc1-section" href="arc1/issue-03.html">
+      <div class="issue-cover-placeholder">
+        <span class="issue-num-big">#3</span>
+        <span style="font-size:1.2rem;letter-spacing:0.1em">FIRST STEPS</span>
+      </div>
+      <div class="issue-card-body">
+        <div class="issue-label">Issue #3</div>
+        <div class="issue-title">First Steps</div>
+        <div class="issue-synopsis">Off the grid, Elena learns what she can do. Then Nexus finds her. She defeats them — and is terrified of herself. A stranger watches from the dark.</div>
+        <div class="issue-read-btn">Read Now →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="arc-divider"></div>
+
+<!-- ARC 2 -->
+<section class="arc-section arc2-section">
+  <div class="arc-header">
+    <div style="position:relative; padding-left: 4rem;">
+      <div class="arc-number">2</div>
+      <div class="arc-info">
+        <div class="arc-tag">Arc Two · Issues #4–6</div>
+        <div class="arc-title">Rising Shadows</div>
+        <div class="arc-logline">Trust. Who do you become when you're hunted?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="issues-grid">
+    <a class="issue-card arc2-section" href="arc2/issue-04.html">
+      <img class="issue-cover"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_3B6GNweWH9WBMLniZFolhDvo40E/hf_20260629_093156_0fef45c5-1e72-417e-96ba-1fdad96538c1_min.webp"
+        alt="Arc 2 Cover — Rising Shadows"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="issue-cover-placeholder" style="display:none">
+        <span class="issue-num-big">#4</span>
+        <span style="font-size:1.2rem;letter-spacing:0.1em">THE HUNTED</span>
+      </div>
+      <div class="issue-card-body">
+        <div class="issue-label">Issue #4</div>
+        <div class="issue-title">The Hunted</div>
+        <div class="issue-synopsis">The stranger's name is Soren. He knows about the CE, the Forerunners, and what Elena is. She refuses his help — and walks straight into an ambush. He saves her life once.</div>
+        <div class="issue-read-btn">Read Now →</div>
+      </div>
+    </a>
+
+    <a class="issue-card arc2-section" href="arc2/issue-05.html">
+      <div class="issue-cover-placeholder">
+        <span class="issue-num-big">#5</span>
+        <span style="font-size:1.2rem;letter-spacing:0.1em">ALLIES</span>
+      </div>
+      <div class="issue-card-body">
+        <div class="issue-label">Issue #5</div>
+        <div class="issue-title">Allies</div>
+        <div class="issue-synopsis">Mira's underground base. Soren's truth about the Forerunners. A Nexus raid on a juvenile facility. Nova insists on going in. They save one boy: Kael.</div>
+        <div class="issue-read-btn">Read Now →</div>
+      </div>
+    </a>
+
+    <a class="issue-card arc2-section" href="arc2/issue-06.html">
+      <div class="issue-cover-placeholder">
+        <span class="issue-num-big">#6</span>
+        <span style="font-size:1.2rem;letter-spacing:0.1em">THE AWAKENED</span>
+      </div>
+      <div class="issue-card-body">
+        <div class="issue-label">Issue #6</div>
+        <div class="issue-title">The Awakened</div>
+        <div class="issue-synopsis">There are others. The Awakened network. Nexus infiltrates the meeting, kills two. Nova's grief becomes rage — she levels half a block. Kael holds her hand while she shakes.</div>
+        <div class="issue-read-btn">Read Now →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="arc-divider"></div>
+
+<!-- ARC 3 -->
+<section class="arc-section arc3-section">
+  <div class="arc-header">
+    <div style="position:relative; padding-left: 4rem;">
+      <div class="arc-number">3</div>
+      <div class="arc-info">
+        <div class="arc-tag">Arc Three · Issues #7–9</div>
+        <div class="arc-title">The Convergence</div>
+        <div class="arc-logline">Cost. What do you sacrifice for a future you won't remember?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="issues-grid">
+    <a class="issue-card arc3-section" href="arc3/issue-07.html">
+      <img class="issue-cover"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_3B6GNweWH9WBMLniZFolhDvo40E/hf_20260629_094012_b4f3b44b-cd1c-450c-97f9-3d662b938e61_min.webp"
+        alt="Arc 3 Cover — The Convergence"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="issue-cover-placeholder" style="display:none">
+        <span class="issue-num-big">#7</span>
+        <span style="font-size:1.2rem;letter-spacing:0.1em">ANCIENT SECRETS</span>
+      </div>
+      <div class="issue-card-body">
+        <div class="issue-label">Issue #7</div>
+        <div class="issue-title">Ancient Secrets</div>
+        <div class="issue-synopsis">The Forerunner archive. The 22-node network. A dimensional collapse two weeks away. The truth: to stop it, the Catalyst must channel a burst that may erase who she is.</div>
+        <div class="issue-read-btn">Read Now →</div>
+      </div>
+    </a>
+
+    <a class="issue-card arc3-section" href="arc3/issue-08.html">
+      <div class="issue-cover-placeholder">
+        <span class="issue-num-big">#8</span>
+        <span style="font-size:1.2rem;letter-spacing:0.1em">BATTLE LINES</span>
+      </div>
+      <div class="issue-card-body">
+        <div class="issue-label">Issue #8</div>
+        <div class="issue-title">Battle Lines</div>
+        <div class="issue-synopsis">Nexus deploys the Anti-Catalyst Weapon. They test it. Someone dies. Cold fury replaces grief. The team's assault on the Nexus facility goes sideways immediately. Soren is captured.</div>
+        <div class="issue-read-btn">Read Now →</div>
+      </div>
+    </a>
+
+    <a class="issue-card arc3-section" href="arc3/issue-09.html">
+      <div class="issue-cover-placeholder">
+        <span class="issue-num-big">#9</span>
+        <span style="font-size:1.2rem;letter-spacing:0.1em">THE PRICE</span>
+      </div>
+      <div class="issue-card-body">
+        <div class="issue-label">Issue #9</div>
+        <div class="issue-title">The Price</div>
+        <div class="issue-synopsis">Voss shows Elena the records of every Catalyst who came before. All 11 lost their memories. She frees Soren. She doesn't tell the others what Voss said. She has already decided.</div>
+        <div class="issue-read-btn">Read Now →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="arc-divider"></div>
+
+<!-- ARC 4 -->
+<section class="arc-section arc4-section">
+  <div class="arc-header">
+    <div style="position:relative; padding-left: 4rem;">
+      <div class="arc-number">4</div>
+      <div class="arc-info">
+        <div class="arc-tag">Arc Four · Issues #10–12</div>
+        <div class="arc-title">New Dawn</div>
+        <div class="arc-logline">Becoming. Who do you have to be to save everyone?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="issues-grid">
+    <a class="issue-card arc4-section" href="arc4/issue-10.html">
+      <img class="issue-cover"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_3B6GNweWH9WBMLniZFolhDvo40E/hf_20260629_094747_aa1ea4ee-1353-4190-be00-e96bb01322d5_min.webp"
+        alt="Arc 4 Cover — New Dawn"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="issue-cover-placeholder" style="display:none">
+        <span class="issue-num-big">#10</span>
+        <span style="font-size:1.2rem;letter-spacing:0.1em">BREAKING POINT</span>
+      </div>
+      <div class="issue-card-body">
+        <div class="issue-label">Issue #10</div>
+        <div class="issue-title">Breaking Point</div>
+        <div class="issue-synopsis">Nexus begins draining node 4. Reality distortions across Seattle. Kael's visions overload. Nova says goodbye — without saying goodbye. Soren can barely look at her. He knows.</div>
+        <div class="issue-read-btn">Read Now →</div>
+      </div>
+    </a>
+
+    <a class="issue-card arc4-section" href="arc4/issue-11.html">
+      <div class="issue-cover-placeholder">
+        <span class="issue-num-big">#11</span>
+        <span style="font-size:1.2rem;letter-spacing:0.1em">CATALYST</span>
+      </div>
+      <div class="issue-card-body">
+        <div class="issue-label">Issue #11</div>
+        <div class="issue-title">Catalyst</div>
+        <div class="issue-synopsis">The final battle. Voss offers her a deal. She declines. She channels the recharge burst. Each memory dissolves — her mother, the lab, Mira laughing, Kael's fear becoming courage. The nodes light up.</div>
+        <div class="issue-read-btn">Read Now →</div>
+      </div>
+    </a>
+
+    <a class="issue-card arc4-section" href="arc4/issue-12.html">
+      <div class="issue-cover-placeholder">
+        <span class="issue-num-big">#12</span>
+        <span style="font-size:1.2rem;letter-spacing:0.1em">NEW DAWN</span>
+      </div>
+      <div class="issue-card-body">
+        <div class="issue-label">Issue #12</div>
+        <div class="issue-title">New Dawn</div>
+        <div class="issue-synopsis">The aftermath. The Nexus falls. Kael testifies before the UN. Mira builds a research institute. Soren leaves a note. High above the city, a point of light circles the world — keeping watch.</div>
+        <div class="issue-read-btn">Read Now →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  Catalyst: The Awakening &nbsp;·&nbsp; A 12-Issue Comic Series &nbsp;·&nbsp; Open Design Comics &nbsp;·&nbsp; 2031–2032
+</footer>
+
+</body>
+</html>
